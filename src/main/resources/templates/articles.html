@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    Articles page: every article in the wiki, newest first.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/layout :: head('Articles')"></head>
+
+<body>
+
+<header th:replace="fragments/layout :: siteHeader"></header>
+
+<div class="site-body">
+
+    <nav th:replace="fragments/layout :: sideNav"></nav>
+
+    <main class="content">
+
+        <h1>All Articles</h1>
+
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Article</th>
+                <th>Category</th>
+                <th>Created</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="article : ${articles}">
+                <td>
+                    <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+                </td>
+                <td>
+                    <a th:href="@{/categories/{id}(id=${article.category.id})}"
+                       th:text="${article.category.name}">History</a>
+                </td>
+                <td th:text="${article.formattedDate}">20 March 2023</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p class="empty" th:if="${#lists.isEmpty(articles)}">There are no articles yet.</p>
+
+    </main>
+
+</div>
+
+<footer th:replace="fragments/layout :: siteFooter"></footer>
+
+</body>
+</html>

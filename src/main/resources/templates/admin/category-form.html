@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    Admin console, category form. A category needs a name and an optional
+    description; the articles themselves are added from the article form.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/layout :: head('Category form')"></head>
+
+<body>
+
+<header th:replace="fragments/layout :: siteHeader"></header>
+
+<div class="site-body">
+
+    <nav th:replace="fragments/layout :: sideNav"></nav>
+
+    <main class="content">
+
+        <h1>Create a new category</h1>
+
+        <!-- Server side messages; the browser messages appear under the fields -->
+        <div class="error-box" th:if="${errors}">
+            <p th:each="message : ${errors}" th:text="${message}">A category name is required.</p>
+        </div>
+
+        <form class="editor-form" data-validate="category" novalidate
+              th:action="@{/admin/categories}" method="post">
+
+            <label for="name">Category name</label>
+            <input type="text" id="name" name="name" th:value="${name}"
+                   required maxlength="60" data-field="name"/>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" th:text="${description}"
+                      maxlength="300" data-field="description"></textarea>
+
+            <p class="form-error" id="clientError" hidden></p>
+
+            <div class="button-row">
+                <button type="submit" class="primary-button">Save category</button>
+                <a class="secondary-button" th:href="@{/admin/articles}">Cancel</a>
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+<footer th:replace="fragments/layout :: siteFooter"></footer>
+
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

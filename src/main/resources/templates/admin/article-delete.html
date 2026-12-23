@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    Delete confirmation page. The row is only removed when the Delete button is
+    pressed, so a single click can never destroy an article by accident.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/layout :: head('Delete article')"></head>
+
+<body>
+
+<header th:replace="fragments/layout :: siteHeader"></header>
+
+<div class="site-body">
+
+    <nav th:replace="fragments/layout :: sideNav"></nav>
+
+    <main class="content">
+
+        <h1>Admin Console</h1>
+
+        <!-- Confirmation box, laid out like the example in the brief -->
+        <div class="dialog">
+
+            <div class="dialog-title">Delete Page?</div>
+
+            <div class="dialog-body">
+
+                <p class="dialog-question">Are you sure you want to delete this article?</p>
+                <p class="dialog-detail">This action cannot be undone.</p>
+
+                <p class="dialog-article" th:text="'Article: ' + ${article.title}">Article: American Revolution</p>
+                <p class="dialog-meta">
+                    <span th:text="'Category: ' + ${article.category.name}">Category: History</span>
+                    <span class="separator">|</span>
+                    <span th:text="'Created: ' + ${article.formattedDate}">Created: 20 March 2023</span>
+                </p>
+
+                <form th:action="@{/admin/articles/{id}/delete(id=${article.id})}" method="post">
+                    <div class="dialog-buttons">
+                        <a class="secondary-button" th:href="@{/admin/articles}">Cancel</a>
+                        <button type="submit" class="primary-button">Delete</button>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<footer th:replace="fragments/layout :: siteFooter"></footer>
+
+</body>
+</html>

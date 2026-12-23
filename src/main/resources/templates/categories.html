@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    Categories page: every category with a short description and a count of the
+    articles it holds.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/layout :: head('Categories')"></head>
+
+<body>
+
+<header th:replace="fragments/layout :: siteHeader"></header>
+
+<div class="site-body">
+
+    <nav th:replace="fragments/layout :: sideNav"></nav>
+
+    <main class="content">
+
+        <h1>Categories</h1>
+
+        <table class="data-table">
+
+            <thead>
+            <tr>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Articles</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <!-- The service supplies each category together with its article count -->
+            <tr th:each="summary : ${categories}">
+                <td>
+                    <a th:href="@{/categories/{id}(id=${summary.category.id})}"
+                       th:text="${summary.category.name}">History</a>
+                </td>
+                <td th:text="${summary.category.description}">Description</td>
+                <td class="number" th:text="${summary.articleCount}">1</td>
+            </tr>
+            </tbody>
+
+        </table>
+
+        <p class="empty" th:if="${#lists.isEmpty(categories)}">There are no categories yet.</p>
+
+    </main>
+
+</div>
+
+<footer th:replace="fragments/layout :: siteFooter"></footer>
+
+</body>
+</html>

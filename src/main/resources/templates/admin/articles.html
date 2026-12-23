@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    Admin console, article list. Each row offers Edit and Delete, and the two
+    buttons underneath start a new article or a new category.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/layout :: head('Admin console')"></head>
+
+<body>
+
+<header th:replace="fragments/layout :: siteHeader"></header>
+
+<div class="site-body">
+
+    <nav th:replace="fragments/layout :: sideNav"></nav>
+
+    <main class="content">
+
+        <h1>Admin Console</h1>
+
+        <p class="notice" th:if="${notice}" th:text="${notice}">The article was saved.</p>
+
+        <table class="data-table">
+
+            <thead>
+            <tr>
+                <th>Article</th>
+                <th>Category</th>
+                <th>Created</th>
+                <th class="actions">Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="article : ${articles}">
+                <td>
+                    <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Title</a>
+                </td>
+                <td th:text="${article.category.name}">Category</td>
+                <td th:text="${article.formattedDate}">20 March 2023</td>
+                <td class="actions">
+                    <a th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
+                    <span class="separator">|</span>
+                    <a th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+
+        <p class="empty" th:if="${#lists.isEmpty(articles)}">There are no articles yet.</p>
+
+        <div class="button-row">
+            <a class="primary-button" th:href="@{/admin/articles/new}">Create New Article</a>
+            <a class="primary-button" th:href="@{/admin/categories/new}">Create New Category</a>
+        </div>
+
+    </main>
+
+</div>
+
+<footer th:replace="fragments/layout :: siteFooter"></footer>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    A single article page. The category name is a link to the articles in that
+    category, as required by the brief.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/layout :: head('Article')"></head>
+
+<body>
+
+<header th:replace="fragments/layout :: siteHeader"></header>
+
+<div class="site-body">
+
+    <nav th:replace="fragments/layout :: sideNav"></nav>
+
+    <main class="content">
+
+        <article class="article-full">
+
+            <h1 th:text="${article.title}">American Revolution</h1>
+
+            <p class="meta">
+                <span th:text="'Created: ' + ${article.formattedDate}">Created: 20 March 2023</span>
+                <span class="separator">|</span>
+                <span>Category: </span>
+                <a th:href="@{/categories/{id}(id=${article.category.id})}"
+                   th:text="${article.category.name}">History</a>
+            </p>
+
+            <p class="article-text" th:text="${article.content}">Full article text.</p>
+
+        </article>
+
+        <p class="back-link"><a th:href="@{/articles}">&lt;&lt; Back to all articles</a></p>
+
+    </main>
+
+</div>
+
+<footer th:replace="fragments/layout :: siteFooter"></footer>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    Login page. The layout follows the login screen in the assessment brief:
+    a bold Username label, a grey text box, a bold Password label, a grey
+    password box and a blue Log in button.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/layout :: head('Log in')"></head>
+
+<body>
+
+<header th:replace="fragments/layout :: siteHeader"></header>
+
+<div class="site-body">
+
+    <nav th:replace="fragments/layout :: sideNav"></nav>
+
+    <main class="content">
+
+        <!-- Panel with the two fields and the button, as in the specification -->
+        <div class="login-panel">
+
+            <form th:action="@{/login}" method="post" data-validate="login" novalidate>
+
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username"
+                       th:value="${username}"
+                       autocomplete="username" required maxlength="40"/>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       autocomplete="current-password" required maxlength="60"/>
+
+                <button type="submit" class="primary-button login-button">Log in</button>
+
+                <!-- Filled by validation.js, and by the controller after a failed attempt -->
+                <p class="form-error" th:if="${error}" th:text="${error}">
+                    The username or password you entered is incorrect.
+                </p>
+                <p class="form-error" id="clientError" hidden></p>
+
+                <p class="notice" th:if="${notice}" th:text="${notice}">Please log in.</p>
+            </form>
+
+        </div>
+
+        <!-- Credentials for testing, kept out of the form area so it looks like the brief -->
+        <p class="hint">Test account: username <strong>1</strong>, password <strong>1</strong>.</p>
+
+    </main>
+
+</div>
+
+<footer th:replace="fragments/layout :: siteFooter"></footer>
+
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

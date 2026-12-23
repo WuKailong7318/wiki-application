@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    Admin console, article form. The same template is used for creating a new
+    article and for editing an existing one; the controller decides the heading
+    and the address the form posts to.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/layout :: head('Article form')"></head>
+
+<body>
+
+<header th:replace="fragments/layout :: siteHeader"></header>
+
+<div class="site-body">
+
+    <nav th:replace="fragments/layout :: sideNav"></nav>
+
+    <main class="content">
+
+        <h1 th:text="${formTitle}">Create a new article</h1>
+
+        <!-- Server side messages, shown when JavaScript is off or a rule is broken -->
+        <div class="error-box" th:if="${errors}">
+            <p th:each="message : ${errors}" th:text="${message}">A title is required.</p>
+        </div>
+
+        <form class="editor-form" data-validate="article" novalidate
+              th:action="${articleId == null} ? @{/admin/articles} : @{/admin/articles/{id}(id=${articleId})}"
+              method="post">
+
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" th:value="${title}"
+                   required maxlength="150" data-field="title"/>
+
+            <label for="categoryId">Category</label>
+            <select id="categoryId" name="categoryId" required data-field="category">
+                <option value="">Choose a category</option>
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}"
+                        th:selected="${categoryId != null and categoryId == category.id}">History</option>
+            </select>
+
+            <label for="content">Article text</label>
+            <textarea id="content" name="content" rows="8" th:text="${content}"
+                      required maxlength="4000" data-field="content"></textarea>
+
+            <p class="form-error" id="clientError" hidden></p>
+
+            <div class="button-row">
+                <button type="submit" class="primary-button">Save article</button>
+                <a class="secondary-button" th:href="@{/admin/articles}">Cancel</a>
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+<footer th:replace="fragments/layout :: siteFooter"></footer>
+
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

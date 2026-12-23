@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    Thymeleaf fragments shared by every page: the page head, the header with the
+    logo, the navigation pane and the footer that names the web master.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!-- Head fragment: each page passes its own title, the CSS link stays in one place -->
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${pageTitle} + ' - Wiki Application'">Wiki Application</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+
+<!-- Header shown on every page: logo, site name and the login state -->
+<header th:fragment="siteHeader" class="site-header">
+    <img class="site-logo" th:src="@{/images/wiki-logo.png}" alt="Wiki Application logo"/>
+    <span class="site-title">Wiki Application</span>
+    <span class="site-account">
+        <span class="signed-in" th:if="${session.signedInUser != null}">
+            Signed in as <strong th:text="${session.signedInUser}">admin</strong>
+        </span>
+        <a th:if="${session.signedInUser != null}" th:href="@{/logout}">Log out</a>
+        <a th:if="${session.signedInUser == null}" th:href="@{/login}">Log in</a>
+    </span>
+</header>
+
+<!-- Navigation pane required on every page; the current page is highlighted -->
+<nav th:fragment="sideNav" class="side-nav">
+    <a th:href="@{/}" th:classappend="${page == 'home'} ? 'active'">Home</a>
+    <a th:href="@{/articles}" th:classappend="${page == 'articles'} ? 'active'">Articles</a>
+    <a th:href="@{/categories}" th:classappend="${page == 'categories'} ? 'active'">Categories</a>
+    <a th:href="@{/admin/articles}" th:classappend="${page == 'admin'} ? 'active'">Admin</a>
+</nav>
+
+<!-- Footer: the brief asks for the student to be named as web master -->
+<footer th:fragment="siteFooter" class="site-footer">
+    <span>Web master: Wu Kailong (S1580792)</span>
+</footer>
+
+</body>
+</html>

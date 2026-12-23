@@ -1,0 +1,422 @@
+/* ============================================================
+   BIT235 Object Oriented Programming - Assessment 2 Part B
+   Student: Wu Kailong (S1580792), Class IT1
+   Shared stylesheet for every page of the wiki.
+   The look follows the screens of the assessment brief: white
+   background, plain black text, thin borders, grey input boxes and
+   blue gradient buttons.
+   ============================================================ */
+
+/* Reset the browser default spacing so the layout is predictable */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #ffffff;
+    color: #000000;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 16px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Header with logo and login state ---------- */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #111111;
+    background: #ffffff;
+}
+
+.site-logo {
+    width: 34px;
+    height: 34px;
+}
+
+.site-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.site-account {
+    margin-left: auto;
+    font-size: 14px;
+    color: #333333;
+}
+
+.site-account a {
+    margin-left: 14px;
+}
+
+/* ---------- Two column body: navigation pane and page content ---------- */
+
+.site-body {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.side-nav {
+    width: 150px;
+    flex: 0 0 150px;
+    padding: 24px 16px 24px 0;
+    border-right: 1px solid #cccccc;
+}
+
+.side-nav a {
+    display: block;
+    padding: 6px 0;
+    font-size: 16px;
+}
+
+.side-nav a.active {
+    font-weight: 700;
+    color: #000000;
+}
+
+.content {
+    flex: 1;
+    padding: 14px 0 12px 28px;
+    min-width: 0;
+}
+
+/* ---------- Headings and text ---------- */
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+a {
+    color: #1f4e79;
+    text-decoration: underline;
+}
+
+.meta {
+    font-size: 14px;
+    color: #333333;
+    margin-bottom: 6px;
+}
+
+.separator {
+    color: #999999;
+    padding: 0 4px;
+}
+
+.category-description {
+    margin-bottom: 20px;
+    color: #333333;
+}
+
+.article-preview {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #cccccc;
+}
+
+.preview,
+.article-text {
+    margin-bottom: 6px;
+}
+
+.read-more {
+    font-weight: 700;
+}
+
+.empty {
+    color: #666666;
+    font-style: italic;
+}
+
+.back-link {
+    margin-top: 20px;
+}
+
+.hint {
+    margin-top: 22px;
+    font-size: 14px;
+    color: #555555;
+}
+
+/* ---------- Login panel ---------- */
+
+.login-panel {
+    width: 100%;
+    max-width: 360px;
+    background: #ffffff;
+    border: 1px solid #111111;
+    padding: 26px 24px 30px;
+}
+
+/* Field labels: bold black text sitting directly above each box */
+label {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 8px;
+    margin-top: 22px;
+}
+
+.login-panel label:first-of-type,
+.editor-form label:first-of-type {
+    margin-top: 0;
+}
+
+/* Grey text and password boxes, matching the specification */
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #111111;
+    background: #d8d8d8;
+    border: 1px solid #808080;
+    border-radius: 0;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    height: 42px;
+}
+
+textarea {
+    resize: vertical;
+    line-height: 1.4;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #1f4e79;
+    outline-offset: 1px;
+}
+
+/* ---------- Buttons ---------- */
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    height: 42px;
+    padding: 0 18px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 40px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 1px solid #1f4e79;
+    cursor: pointer;
+}
+
+/* Blue gradient button used on every page */
+.primary-button {
+    color: #000000;
+    background: linear-gradient(#8fbfe8, #2c6ea8);
+}
+
+.primary-button:hover {
+    background: linear-gradient(#7cb2e0, #255f92);
+}
+
+.secondary-button {
+    color: #000000;
+    background: #ffffff;
+    border-color: #666666;
+}
+
+.secondary-button:hover {
+    background: #eeeeee;
+}
+
+/* The Login button is centred under the password box, as in the brief */
+.login-button {
+    display: block;
+    margin: 28px auto 0;
+    width: 130px;
+    padding: 0;
+}
+
+.button-row {
+    margin-top: 26px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ---------- Tables ---------- */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #808080;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.data-table thead th {
+    background: #dce6f1;
+    font-weight: 700;
+}
+
+.data-table td.number,
+.data-table th.actions,
+.data-table td.actions {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ---------- Forms in the admin console ---------- */
+
+.editor-form {
+    max-width: 620px;
+}
+
+.editor-form label {
+    font-size: 16px;
+}
+
+.error-box {
+    max-width: 620px;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    border: 1px solid #a12216;
+    background: #fdecea;
+    color: #a12216;
+    font-weight: 700;
+}
+
+.form-error {
+    margin-top: 12px;
+    color: #a12216;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.notice {
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    border: 1px solid #1f4e79;
+    background: #eaf1f8;
+    color: #1f4e79;
+    font-size: 15px;
+}
+
+/* ---------- Delete confirmation box ---------- */
+
+.dialog {
+    max-width: 560px;
+    border: 1px solid #111111;
+}
+
+.dialog-title {
+    padding: 8px 12px;
+    background: #4a4a4a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.dialog-body {
+    padding: 18px 20px 22px;
+}
+
+.dialog-question {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.dialog-detail {
+    margin-bottom: 16px;
+    color: #333333;
+}
+
+.dialog-article {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.dialog-meta {
+    font-size: 14px;
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+.dialog-buttons {
+    display: flex;
+    gap: 24px;
+}
+
+.dialog-buttons .primary-button,
+.dialog-buttons .secondary-button {
+    min-width: 120px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    border-top: 1px solid #111111;
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #333333;
+    text-align: center;
+}
+
+/* ---------- Smaller screens: the navigation pane moves to the top ---------- */
+
+@media (max-width: 760px) {
+
+    .site-body {
+        flex-direction: column;
+    }
+
+    .side-nav {
+        width: 100%;
+        flex: none;
+        display: flex;
+        gap: 18px;
+        padding: 12px 0;
+        border-right: none;
+        border-bottom: 1px solid #cccccc;
+    }
+
+    .content {
+        padding: 20px 0;
+    }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part B
+    Student: Wu Kailong (S1580792), Class IT1
+    Home page: previews of the most recent articles, each with a Read more link.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/layout :: head('Home')"></head>
+
+<body>
+
+<header th:replace="fragments/layout :: siteHeader"></header>
+
+<div class="site-body">
+
+    <nav th:replace="fragments/layout :: sideNav"></nav>
+
+    <main class="content">
+
+        <h1>Recent Articles</h1>
+
+        <!-- One block per article; the preview text is produced by Article.getPreview() -->
+        <article class="article-preview" th:each="article : ${articles}">
+
+            <h2>
+                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+            </h2>
+
+            <p class="meta">
+                <span th:text="'Created: ' + ${article.formattedDate}">Created: 20 March 2023</span>
+                <span class="separator">|</span>
+                <span>Category: </span>
+                <a th:href="@{/categories/{id}(id=${article.category.id})}"
+                   th:text="${article.category.name}">History</a>
+            </p>
+
+            <p class="preview" th:text="${article.preview}">First part of the article text.</p>
+
+            <p>
+                <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &gt;&gt;</a>
+            </p>
+
+        </article>
+
+        <p class="empty" th:if="${#lists.isEmpty(articles)}">There are no articles yet.</p>
+
+    </main>
+
+</div>
+
+<footer th:replace="fragments/layout :: siteFooter"></footer>
+
+</body>
+</html>

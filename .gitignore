@@ -1,0 +1,24 @@
+# BIT235 Object Oriented Programming - Assessment 2 Part B
+# Student: Wu Kailong (S1580792), Class IT1
+# Build output and IDE files are not part of the submission
+
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.iws
+
+### Eclipse ###
+.classpath
+.project
+.settings/
+bin/
+
+### VS Code ###
+.vscode/
+
+### Operating system files ###
+.DS_Store
+Thumbs.db
