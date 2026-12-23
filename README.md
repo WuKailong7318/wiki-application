@@ -24,6 +24,10 @@ java -jar target/wiki-application-1.0.0.jar
 
 Then open <http://localhost:8080>.
 
+If port 8080 is already taken on your machine, pick another free port, for
+example `java -jar target/wiki-application-1.0.0.jar --server.port=8099`, and open
+<http://localhost:8099> instead.
+
 ## Administrator accounts
 
 | Username    | Password | Note                                            |
